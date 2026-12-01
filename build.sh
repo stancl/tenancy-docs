@@ -4,6 +4,7 @@ set -e
 npm install
 composer install
 npm run production
+./vendor/bin/jigsaw build production
 # cd docs
 # composer install
     # npm install

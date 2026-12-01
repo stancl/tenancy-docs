@@ -1,7 +1,7 @@
 [build]
 environment = { PHP_VERSION = "7.4" }
 publish = "/build_production"
-command = "npm run production"
+command = "npm run production && ./vendor/bin/jigsaw build production"
 
 [context.deploy-preview]
 publish = "/build_staging"

@@ -2,9 +2,6 @@ let mix = require('laravel-mix');
 let tailwindcss = require('tailwindcss');
 require('laravel-mix-jigsaw');
 
-
-
-
 mix.disableNotifications();
 mix.setPublicPath('source/assets/build');
 
@@ -17,7 +14,15 @@ mix.js('source/_assets/js/main.js', 'js')
         tailwindcss('./tailwind.config.js')
     ])
     .sourceMaps()
-    .jigsaw({
+    .options({
+        processCssUrls: false
+    })
+    .version();
+
+// Production builds run `jigsaw build production` after this, so that
+// Jigsaw errors fail the build (the plugin doesn't propagate them).
+if (! mix.inProduction()) {
+    mix.jigsaw({
         watch: ['config.php','navigation.php', 'source/**/*.md', 'source/**/*.php', 'source/_assets/css/**/*.css'],
         browserSyncOptions: {
             snippetOptions: {
@@ -29,8 +34,5 @@ mix.js('source/_assets/js/main.js', 'js')
                 }
             }
         }
-    })
-    .options({
-        processCssUrls: false
-    })
-    .version();
+    });
+}

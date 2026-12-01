@@ -57,6 +57,7 @@
               npm install
               echo "Building production site..."
               npm run production
+              ./vendor/bin/jigsaw build production
               echo "Build complete! Output in build_production/"
             '';
           }}/bin/build-docs";
@@ -86,7 +87,10 @@
 
           buildPhase = ''
               cp -R ${composerDeps} ./vendor
-              JIGSAW_BASE_URL="${baseUrl}" DOCS_LEGACY_DEPLOYMENT=${toString legacy} npm run production
+              export JIGSAW_BASE_URL="${baseUrl}"
+              export DOCS_LEGACY_DEPLOYMENT=${toString legacy}
+              npm run production
+              ./vendor/bin/jigsaw build production
           '';
 
           installPhase = if minimal then ''
