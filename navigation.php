@@ -126,8 +126,8 @@ return [
     ],
     'v3' => [
         'SaaS boilerplate' => 'https://tenancyforlaravel.com/saas-boilerplate/',
-        'GitHub' => 'https://github.com/stancl/tenancy',
-        'Donate' => 'https://tenancyforlaravel.com/donate',
+        'GitHub' => 'https://github.com/archtechx/tenancy',
+        'Donate' => 'https://github.com/sponsors/stancl',
         'Upgrading from 2.x' => 'upgrading',
 
         'Introduction' => [
